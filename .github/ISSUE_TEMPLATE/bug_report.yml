@@ -1,0 +1,45 @@
+name: 🐛 不具合報告 (Bug Report)
+description: アプリケーションの不具合や予期せぬ動作を報告します。
+title: '[BUG] <不具合の概要>'
+labels: ['bug']
+body:
+  - type: input
+    id: causing-release-tag
+    attributes:
+      label: 原因となったリリースタグ (Causing Release Tag)
+      description: 不具合を引き起こしたリリースタグ名を入力 (例 v1.2.3)。空欄時はIssue Close直前のリリースを使用。
+      placeholder: v1.2.3
+    validations:
+      required: false
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 発生環境 (Environment)
+      description: 不具合が発生した環境。
+      options:
+        - Production
+        - Staging
+        - Development
+    validations:
+      required: false
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: 再現手順
+      description: 不具合を再現するための具体的な手順。
+    validations:
+      required: false
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: 期待される動作
+      description: 本来あるべき正しい動作。
+    validations:
+      required: false
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: 現在の動作
+      description: 実際に起こっている問題の動作。
+    validations:
+      required: false

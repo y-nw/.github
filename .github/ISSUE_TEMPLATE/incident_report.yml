@@ -1,0 +1,50 @@
+name: 🚨 障害報告 (Incident Report)
+description: サービスに関する重大な障害を報告します。
+title: '[INCIDENT] <障害の概要>'
+labels: ['incident']
+body:
+  - type: input
+    id: incident-start-time
+    attributes:
+      label: 発生時刻 (Incident Start Time)
+      description: 障害が発生または検知された日時をISO 8601形式で入力 (例 2025-10-06T14:00:00+09:00)。タイムゾーンや秒は省略可。空欄時はIssue Open時刻を使用。
+      placeholder: '2025-10-06T14:00:00+09:00'
+    validations:
+      required: false
+  - type: input
+    id: incident-recovery-time
+    attributes:
+      label: 復旧時刻 (Incident Recovery Time)
+      description: サービスが復旧した日時をISO 8601形式で入力。タイムゾーンや秒は省略可。空欄時はIssue Close時刻を使用。
+      placeholder: '2025-10-06T14:30:00+09:00'
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: 概要
+      description: 障害の簡潔な説明。
+    validations:
+      required: true
+  - type: textarea
+    id: impact-scope
+    attributes:
+      label: 影響範囲
+      description: 影響を受けたサービス、コンポーネント、ユーザー層など。
+    validations:
+      required: false
+  - type: input
+    id: causing-release-tag
+    attributes:
+      label: 原因となったリリースタグ (Causing Release Tag)
+      description: 障害を引き起こしたリリースタグ名を入力 (例 v1.2.3)。空欄時はIssue Close直前のリリースを使用。
+      placeholder: v1.2.3
+    validations:
+      required: false
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: 原因 (追記)
+      description: 障害の根本原因（解決後に追記）。
+    validations:
+      required: false
